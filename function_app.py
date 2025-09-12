@@ -717,7 +717,7 @@ TARGET_COMPANY1 = os.getenv("TARGET_COMPANY1")
 
 
 @app.function_name(name="ComputaCenter")
-@app.schedule(schedule="0 30 5 2,5,8,11,14,17,20,23,26,29 * *", arg_name="myTimer", run_on_startup=False, use_monitor=True)
+@app.schedule(schedule="0 */5 * * * *", arg_name="myTimer", run_on_startup=False, use_monitor=True)
 def ComputaCenter(myTimer: func.TimerRequest) -> None:
     utc_timestamp = datetime.utcnow()
 
